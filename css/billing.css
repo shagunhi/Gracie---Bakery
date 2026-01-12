@@ -1,0 +1,139 @@
+/* --- VARIABLES (Matching your main theme) --- */
+:root {
+    --bg-pink: #FFF0F5;
+    --accent-pink: #FF69B4;
+    --text-dark: #5D3A49;
+    --white: #ffffff;
+    --font-main: "Quicksand", sans-serif;
+    --font-cursive: "Dancing Script", cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- PAGE LAYOUT --- */
+body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    height: 100vh; /* Takes up full screen height */
+    
+    /* Background Image */
+    background-image: url('https://thumbs.dreamstime.com/z/generative-ai-assorted-heart-shaped-donuts-sprinkles-pink-background-perfect-valentines-day-business-c-generative-ai-358546663.jpg?ct=jpeg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Center the card perfectly */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- THE BILLING CARD --- */
+.billing-card {
+    background-color: rgba(255, 255, 255, 0.9); /* 90% opacity white */
+    backdrop-filter: blur(10px); /* Blurs the image behind the card */
+    padding: 3rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px; /* Won't get too wide on desktop */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1); /* Soft shadow */
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.billing-card h1 {
+    font-family: var(--font-cursive);
+    font-size: 3rem;
+    color: var(--accent-pink);
+    margin-bottom: 0.5rem;
+}
+
+.billing-card p {
+    color: #8E6E79;
+    margin-bottom: 2rem;
+}
+
+/* --- THE CLEAN TABLE --- */
+.bill-table {
+    width: 100%;
+    border-collapse: collapse; /* Removes gaps between cells */
+    margin-bottom: 2.5rem;
+}
+
+.bill-table th {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #8E6E79;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--bg-pink); /* Only line: Header separator */
+}
+
+.bill-table td {
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    /* No borders here! "No weird lines" */
+}
+
+.bill-table td.price {
+    text-align: right;
+    font-weight: bold;
+}
+
+/* Total Row Styling */
+.total-row td {
+    border-top: 2px solid var(--accent-pink); /* Top border for total only */
+    padding-top: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-pink);
+}
+
+/* --- BUTTONS --- */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.btn-back, .btn-confirm {
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%; /* Makes buttons equal width */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-family: var(--font-main);
+}
+
+/* "Go Back" - Outline Style */
+.btn-back {
+    background-color: transparent;
+    border: 2px solid var(--text-dark);
+    color: var(--text-dark);
+}
+
+.btn-back:hover {
+    background-color: var(--text-dark);
+    color: var(--white);
+}
+
+/* "Confirm" - Solid Pink Style */
+.btn-confirm {
+    background-color: var(--accent-pink);
+    border: 2px solid var(--accent-pink);
+    color: var(--white);
+}
+
+.btn-confirm:hover {
+    background-color: #d14785; /* Darker pink */
+    border-color: #d14785;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+    transform: translateY(-2px);
+}

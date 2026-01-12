@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakes | Gracie! Boutique Bakery</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css"> </head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="nav-left">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="index.html" class="active">Cakes<i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="pricing.html">Desserts</a></li>
+                            <li class="sub-dropdown">
+                                <a href="services.html">Cakes <i class="fa-solid fa-chevron-right"></i></a>
+                                <ul class="dropdown-submenu">
+                                    <li><a href="#custom">Customize</a></li>
+                                    <li><a href="#birthday">Birthday Cakes</a></li>
+                                    <li><a href="#anniversary">Anniversary Cakes</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="logo-center">
+                <a href="index.html">Gracie!</a>
+            </div>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="billing.html" class="cart-btn"><i class="fa-solid fa-basket-shopping"></i><span class="cart-count">2</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main style="flex: 1;"> 
+        
+        <section class="page-header">
+            <h1>Our Signature Cakes</h1>
+            <p>From simple pleasures to grand celebrations</p>
+        </section>
+
+        <section class="cakes-grid">
+            
+            <div class="cake-card" id="custom">
+                <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Custom Cake">
+                <div class="cake-info">
+                    <h3>Customize Your Cake</h3>
+                    <p>Dreaming of something unique? Our artists will sketch and bake your vision into reality.</p>
+                    <a href="contact.html" class="btn-order">Start Designing</a>
+                </div>
+            </div>
+
+            <div class="cake-card" id="birthday">
+                <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Birthday Cake">
+                <div class="cake-info">
+                    <h3>Birthday Cakes</h3>
+                    <p>Make a wish! Fun, colorful, and delicious layers to celebrate another sweet year.</p>
+                    <a href="contact.html" class="btn-order">Order Now</a>
+                </div>
+            </div>
+
+            <div class="cake-card" id="anniversary">
+                <img src="https://images.unsplash.com/photo-1519340333755-56e9c1d04579?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Wedding Cake">
+                <div class="cake-info">
+                    <h3>Anniversary Cakes</h3>
+                    <p>Elegant, floral, and romantic designs to celebrate your love story.</p>
+                    <a href="contact.html" class="btn-order">Order Now</a>
+                </div>
+            </div>
+
+            <div class="cake-card">
+                <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bento Cake">
+                <div class="cake-info">
+                    <h3>Bento Cakes</h3>
+                    <p>Cute, lunchbox-sized mini cakes perfect for small gifts or solo treats.</p>
+                    <a href="contact.html" class="btn-order">Order Now</a>
+                </div>
+            </div>
+
+            <div class="cake-card">
+                <img src="https://www.warmoven.in/cdn/shop/files/fruite-cake.jpg?v=1749833455&width=1080" alt="Cheesecake">
+                <div class="cake-info">
+                    <h3>Seasonal Specials</h3>
+                    <p>Limited edition flavors featuring fresh seasonal fruits and spices.</p>
+                    <a href="contact.html" class="btn-order">Order Now</a>
+                </div>
+            </div>
+
+             <div class="cake-card">
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cupcake Tower">
+                <div class="cake-info">
+                    <h3>Cupcake Towers</h3>
+                    <p>A towering display of our finest cupcakes, perfect for parties.</p>
+                    <a href="contact.html" class="btn-order">Order Now</a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Have a sweet question?</p>
+                <a href="mailto:hello@gracie.com" class="footer-link">hello@gracie.com</a>
+                <p class="phone">+1 (555) 123-4567</p>
+            </div>
+            <div class="footer-col center-col">
+                <a href="#" class="footer-logo">Gracie!</a>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Visit Us</h3>
+                <p>123 Sugar Lane</p>
+                <p>Sweet Town, ST 98765</p>
+                <p class="hours">Open Daily: 9am - 8pm</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Gracie! Boutique Bakery. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

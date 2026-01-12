@@ -1,0 +1,431 @@
+:root {
+    --bg-pink: #FFF0F5;
+    --soft-pink: #FFC1CC;
+    --accent-pink: #FF69B4;
+    --text-dark: #5D3A49;
+    --white: #EDEAD0;
+
+    --main-font: "Quicksand", sans-serif;
+    --logo-font: "Dancing Script", cursive;
+    /* New Cursive Font */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Add this right after the * { ... } block */
+body {
+    font-family: var(--main-font);
+    background-color: var(--white); /* Ensures background is consistent */
+    color: var(--text-dark);
+    
+    /* THE STICKY FOOTER MAGIC */
+    min-height: 100vh;      /* 1. Force body to be at least 100% of the viewport height */
+    display: flex;          /* 2. Turn body into a flexbox */
+    flex-direction: column; /* 3. Stack items vertically (Header -> Content -> Footer) */
+}
+
+
+/* --- HEADER --- */
+.main-header {
+    background-color: var(--white);
+    padding: 0 2rem;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* GRID LAYOUT for Split Navigation */
+.navbar {
+    display: grid;
+    /* Three columns: Left side, Center (auto width), Right side */
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 90px;
+    /* Slightly taller for the cursive logo */
+}
+
+/* --- LEFT & RIGHT GROUPS --- */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-right .nav-links {
+    justify-content: flex-end;
+    /* Push right items to the end */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    /* Makes it look neat & boutique */
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+    color: var(--accent-pink);
+}
+
+/* Active "Home" Button Styles */
+.nav-links a.active {
+    color: var(--accent-pink);
+    position: relative;
+}
+
+
+
+/* --- CENTER LOGO --- */
+.logo-center a {
+    font-family: var(--logo-font);
+    font-size: 3rem;
+    /* Nice and big */
+    color: var(--accent-pink);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* --- CART ICON --- */
+.cart-btn {
+    position: relative;
+    font-size: 1.2rem;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--accent-pink);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--main-font);
+    border: 2px solid var(--white);
+}
+
+/* --- DROPDOWN STYLES --- */
+
+/* The Container */
+.dropdown {
+    position: relative;
+    /* Needed to anchor the dropdown menu */
+}
+
+/* Arrow Icons styling */
+.dropdown i,
+.sub-dropdown i {
+    font-size: 0.8rem;
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+/* Rotate arrow when hovering */
+.dropdown:hover>a i {
+    transform: rotate(180deg);
+}
+
+/* --- LEVEL 1 MENU (Desserts, Cakes) --- */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    /* Appears directly below the "Menu" text */
+    left: 0;
+    background-color: var(--white);
+    min-width: 200px;
+    list-style: none;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+    /* Soft pink shadow */
+    border-radius: 10px;
+    padding: 10px 0;
+
+    /* Hide it by default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+/* Show Level 1 on Hover */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Dropdown Links Styling */
+.dropdown-menu li a {
+    display: flex;
+    justify-content: space-between;
+    /* Pushes the arrow to the right */
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    text-transform: none;
+    /* easier to read */
+    transition: background 0.2s;
+}
+
+.dropdown-menu li a:hover {
+    background-color: var(--bg-pink);
+    color: var(--accent-pink);
+}
+
+/* --- LEVEL 2 MENU (Customize, Birthday, Anniversary) --- */
+.sub-dropdown {
+    position: relative;
+    /* Needed to anchor the sub-menu */
+}
+
+.dropdown-submenu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    /* Appears to the RIGHT of the parent */
+    background-color: var(--white);
+    min-width: 200px;
+    list-style: none;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+    border-radius: 10px;
+    padding: 10px 0;
+    margin-left: 10px;
+    /* Small gap between menus */
+
+    /* Hide it by default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+/* --- PAGE HEADER --- */
+.page-header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background-color: #D2CC89;
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-family: var(--logo-font);
+    font-size: 4rem;
+    color: #372549;
+}
+
+.page-header p {
+    color: #8E6E79;
+    font-size: 1.1rem;
+}
+
+/* --- THE 3-COLUMN GRID --- */
+.cakes-grid {
+    display: grid;
+    /* Exactly 3 equal columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 2.5rem; /* Space between cards */
+    
+    max-width: 1200px; /* Prevents it from getting too wide on huge screens */
+    margin: 0 auto;    /* Centers the grid container */
+    padding: 0 2rem 4rem; /* Top, Sides, Bottom padding */
+}
+
+/* --- CAKE CARDS --- */
+.cake-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+}
+
+.cake-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(255, 105, 180, 0.2);
+}
+
+.cake-card img {
+    width: 100%;
+    height: 250px; /* Taller images for cakes */
+    object-fit: cover;
+}
+
+.cake-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.cake-info h3 {
+    font-family: var(--logo-font);
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.cake-info p {
+    font-size: 0.9rem;
+    color: #8E6E79;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.btn-order {
+    display: inline-block;
+    padding: 0.6rem 1.5rem;
+    background-color: var(--accent-pink);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-order:hover {
+    background-color: var(--text-dark);
+}
+
+/* RESPONSIVE: On tablets/phones, switch to 1 or 2 columns */
+@media (max-width: 900px) {
+    .cakes-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 per row on tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .cakes-grid {
+        grid-template-columns: 1fr; /* 1 per row on phones */
+    }
+}
+
+/* --- FOOTER --- */
+.main-footer {
+    /* Existing styles... */
+    background-color: #DDD8A6;
+    padding: 4rem 2rem 1rem;
+    border-top: 4px solid var(--soft-pink);
+
+    /* ADD THIS LINE: */
+    margin-top: auto;
+    /* Pushes the footer to the very bottom */
+}
+
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    /* Wraps on mobile */
+    text-align: center;
+}
+
+.footer-col {
+    flex: 1;
+    /* Each column takes equal space */
+    padding: 1rem;
+    min-width: 250px;
+}
+
+/* Headings in Footer */
+.footer-col h3 {
+    font-family: var(--main-font);
+    color: var(--text-dark);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Footer Text */
+.footer-col p,
+.footer-link,
+.phone {
+    font-family: var(--main-font);
+    color: #8E6E79;
+    /* Muted pink-brown */
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.footer-link {
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--accent-pink);
+    transition: color 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--text-dark);
+}
+
+/* Center Column Specifics (Logo + Socials) */
+.center-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-logo {
+    font-family: var(--logo-font);
+    font-size: 3rem;
+    color: var(--accent-pink);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.social-icons a {
+    color: var(--accent-pink);
+    font-size: 1.5rem;
+    transition: transform 0.3s, color 0.3s;
+    background: var(--white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+}
+
+.social-icons a:hover {
+    transform: translateY(-5px);
+    color: var(--text-dark);
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 105, 180, 0.2);
+    /* Faint pink line */
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 0.8rem;
+    color: #8E6E79;
+}

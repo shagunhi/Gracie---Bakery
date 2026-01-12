@@ -1,0 +1,180 @@
+/* --- LAYOUT & BACKGROUND --- */
+.contact-page {
+    background-color: var(--bg-pink);
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.contact-card {
+    background-color: var(--white);
+    width: 1000px;
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex; /* Creates the split layout */
+    flex-wrap: wrap; /* Stacks on mobile */
+}
+
+/* --- LEFT SIDE: INFO --- */
+.contact-info {
+    flex: 1;
+    background-color: var(--bg-pink); /* Slightly darker pink for contrast */
+    padding: 3rem;
+    color: var(--text-dark);
+}
+
+.contact-info h1 {
+    font-family: var(--logo-font);
+    font-size: 3rem;
+    color: var(--accent-pink);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #8E6E79;
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+.info-block {
+    margin-bottom: 2rem;
+}
+
+.info-block h3 {
+    font-family: var(--main-font);
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-block p {
+    font-size: 0.95rem;
+    color: #8E6E79;
+    margin-bottom: 0.5rem;
+}
+
+.link-email, .link-insta {
+    color: var(--accent-pink);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.link-email:hover, .link-insta:hover {
+    color: var(--text-dark);
+}
+
+/* --- RIGHT SIDE: FORM --- */
+.contact-form-container {
+    flex: 1.2; /* Takes slightly more space */
+    padding: 3rem;
+    background-color: white;
+}
+
+.contact-form-container h2 {
+    font-family: var(--logo-font);
+    color: var(--text-dark);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative; /* For error message positioning */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+/* --- INPUT STYLING --- */
+input, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--soft-pink);
+    border-radius: 10px;
+    font-family: var(--main-font);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #FFFDFE;
+}
+
+/* Focus State */
+input:focus, textarea:focus {
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 8px rgba(255, 105, 180, 0.2);
+}
+
+/* --- VALIDATION STATES (Assignment Requirement) --- */
+/* If valid (and text is entered), turn border green */
+input:valid:not(:placeholder-shown) {
+    border-color: #88D498; /* Soft Green */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2388D498" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+/* If invalid (and text is entered), turn border red */
+input:invalid:not(:placeholder-shown) {
+    border-color: #FF6B6B; /* Soft Red */
+    animation: shake 0.3s;
+}
+
+/* Shake Animation for error */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+/* Error Message */
+.validation-msg {
+    color: #FF6B6B;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none; /* Hidden by default */
+}
+
+input:invalid:not(:placeholder-shown) + .validation-msg {
+    display: block; /* Show only when invalid */
+}
+
+/* --- SUBMIT BUTTON --- */
+.btn-send {
+    background-color: var(--accent-pink);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+    font-family: var(--main-font);
+}
+
+.btn-send:hover {
+    background-color: var(--text-dark);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .contact-card {
+        flex-direction: column;
+    }
+}
