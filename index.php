@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <?php include 'includes/db-connect.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -45,30 +46,55 @@
             </div>
 
             <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="contact.php">Contact Us</a></li>
-                    <li>
-            <a href="login.php" class="user-btn" style="font-size: 1.2rem; color: #555; margin-right: 15px;">
-                <i class="fa-regular fa-user"></i>
+    <ul class="nav-links">
+        <li><a href="contact.php">Contact Us</a></li>
+        
+        <!-- DYNAMIC USER ICON -->
+        <?php if(isset($_SESSION['user_id'])): ?>
+            <!-- If Logged In: Show Dropdown -->
+            <li class="dropdown">
+                <a href="account.php" class="user-btn" style="font-size: 1.2rem; color: #d63384; margin-right: 15px;">
+                    <i class="fa-solid fa-user-check"></i>
+                </a>
+                <ul class="dropdown-menu" style="min-width: 150px; left: -50px;">
+                    <li><a href="account.php">My Account</a></li>
+                    <li><a href="edit-profile.php">Edit Profile</a></li>
+                    <li><a href="logout.php" style="color: #dc3545; font-weight: bold;">Sign Out</a></li>
+                </ul>
+            </li>
+        <?php else: ?>
+            <!-- If NOT Logged In: Show Standard Icon -->
+            <li>
+                <a href="login.php" class="user-btn" style="font-size: 1.2rem; color: #555; margin-right: 15px;">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+            </li>
+        <?php endif; ?>
+
+        <li>
+            <a href="billing.php" class="cart-btn">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span class="cart-count">2</span>
             </a>
         </li>
-                    <li>
-                        <a href="billing.php" class="cart-btn">
-                            <i class="fa-solid fa-basket-shopping"></i>
-                            <span class="cart-count">2</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
+    </ul>
+</div>
         </nav>
     </header>
 
     <section class="hero">
-        <div class="hero-content">
-            <h1>Delight in every bite</h1>
-        </div>
-    </section>
+    <div class="hero-content" style="text-align: center;">
+        <h1>Delight in every bite</h1>
+        
+        <!-- Only show the Sign In button if they are NOT logged in -->
+        <?php if(!isset($_SESSION['user_id'])): ?>
+            <a href="login.php" class="hero-sign-in">
+                Sign In <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+        <?php endif; ?>
+        
+    </div>
+</section>
 
     <section class="categories">
     <h2 class="section-title">In the mood for...</h2>

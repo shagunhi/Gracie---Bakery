@@ -121,10 +121,10 @@ body {
 }
 
 /* Rotate arrow when hovering */
-.dropdown:hover > a i {
+/* Only rotate the specific chevron arrow when hovering */
+.dropdown:hover > a .fa-chevron-down {
     transform: rotate(180deg);
 }
-
 /* --- LEVEL 1 MENU (Desserts, Cakes) --- */
 .dropdown-menu {
     position: absolute;
@@ -247,6 +247,45 @@ body {
     
     /* Cute bounce animation */
     animation: float 3s ease-in-out infinite;
+}
+/* --- HERO SIGN IN BUTTON (THE CAPSULE) --- */
+.hero-sign-in {
+    background-color: var(--soft-pink); /* Beautiful soft pink background */
+    color: var(--text-dark); /* Dark brown text */
+    padding: 18px 50px; /* THICK padding creates the capsule shape */
+    border-radius: 50px; /* This makes the perfect pill/capsule curves */
+    text-decoration: none;
+    font-family: var(--main-font);
+    font-weight: 800; /* Extra bold */
+    font-size: 1.4rem; /* Much bigger text! */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px; /* Pushes it down nicely from the big text */
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.25); /* Soft pink drop shadow */
+    transition: all 0.3s ease;
+}
+
+.hero-sign-in .arrow {
+    display: inline-block;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Hover State */
+.hero-sign-in:hover {
+    background-color: var(--accent-pink); /* Changes to hot pink on hover */
+    color: var(--white); /* Text turns white */
+    transform: translateY(-4px); /* Floats up a bit more */
+    box-shadow: 0 12px 25px rgba(255, 105, 180, 0.4);
+}
+
+.hero-sign-in:hover .arrow {
+    max-width: 30px;
+    opacity: 1;
+    margin-left: 12px; /* Smoothly slides out */
 }
 
 /* Simple floating animation for the text */

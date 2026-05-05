@@ -1,10 +1,19 @@
 <?php 
+// 1. Start the session backpack
+session_start();
+
+// 2. The Bouncer: If they are not logged in, send them to login.php!
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit(); // Stop loading the rest of the page
+}
+
+// 3. Connect to the database
 include 'includes/db-connect.php'; 
 
 // Check what category the user clicked, default to 'cakes' if none is selected
 $chosen_category = isset($_GET['category']) ? $_GET['category'] : 'cakes';
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>

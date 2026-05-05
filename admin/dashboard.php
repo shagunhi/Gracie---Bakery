@@ -90,6 +90,53 @@ $total_items = $inv_result['item_count'];
             </div>
 
         </div>
+        <!-- User Management Section -->
+        <h2 style="color: #333; margin-top: 50px; margin-bottom: 20px;">Registered Users</h2>
+        
+        <div style="background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead style="background-color: #333; color: white;">
+                    <tr>
+                        <th style="padding: 15px; border-bottom: 2px solid #ddd;">ID</th>
+                        <th style="padding: 15px; border-bottom: 2px solid #ddd;">Username</th>
+                        <th style="padding: 15px; border-bottom: 2px solid #ddd;">Role</th>
+                        <th style="padding: 15px; border-bottom: 2px solid #ddd;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    // THE NEW SQL QUERY: Fetch all users from the database
+                    $users_query = "SELECT * FROM users ORDER BY id DESC";
+                    $users_result = mysqli_query($conn, $users_query);
+
+                    if (mysqli_num_rows($users_result) > 0) {
+                        while ($user_row = mysqli_fetch_assoc($users_result)) {
+                            // Let's add a little color coding: Members are pink, Customers are gray
+                            $role_color = ($user_row['role'] == 'member') ? '#d63384' : '#6c757d';
+                    ?>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 15px;"><?php echo $user_row['id']; ?></td>
+                                <td style="padding: 15px; font-weight: bold; color: #555;"><?php echo htmlspecialchars($user_row['username']); ?></td>
+                                <td style="padding: 15px;">
+                                    <span style="background-color: <?php echo $role_color; ?>; color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.85rem;">
+                                        <?php echo ucfirst($user_row['role']); ?>
+                                    </span>
+                                </td>
+                                <td style="padding: 15px;">
+                                    <!-- These buttons don't work yet, but they show you what's possible! -->
+                                    <a href="#" style="color: #007bff; text-decoration: none; margin-right: 10px;"><i class="fa-solid fa-pen-to-square"></i> Edit</a>
+                                    <a href="#" style="color: #dc3545; text-decoration: none;"><i class="fa-solid fa-trash"></i> Delete</a>
+                                </td>
+                            </tr>
+                    <?php
+                        }
+                    } else {
+                        echo "<tr><td colspan='4' style='padding: 15px; text-align: center;'>No users found.</td></tr>";
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
     </main>
 
 </body>
