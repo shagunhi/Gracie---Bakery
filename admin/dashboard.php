@@ -49,6 +49,9 @@ $total_items = $inv_result['item_count'];
     <!-- Very Simple Admin Navbar -->
     <header style="background: #333; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
         <h2 style="margin: 0; font-family: 'Dancing Script', cursive;">Gracie! Admin</h2>
+        <a href="../index.php" style="color: #d63384; text-decoration: none; font-weight: bold;">
+    <i class="fa-solid fa-store"></i> Back to Storefront
+</a>
         <div>
             <span style="margin-right: 20px;">Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?></span>
             <a href="logout.php" style="color: #ffb3c6; text-decoration: none; font-weight: bold;">Logout</a>

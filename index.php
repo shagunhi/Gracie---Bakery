@@ -1,4 +1,12 @@
-<?php session_start(); ?>
+<?php session_start(); 
+// Calculate total items in cart
+$cart_item_count = 0;
+if (isset($_SESSION['cart'])) {
+    foreach ($_SESSION['cart'] as $qty) {
+        $cart_item_count += $qty;
+    }
+}
+?>
 <?php include 'includes/db-connect.php'; ?>
 <!DOCTYPE html>
 <html lang="en">

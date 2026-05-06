@@ -1,5 +1,5 @@
 <?php
-// 1. Start the Session (This must be the very first line!)
+
 session_start();
 
 // 2. Bring in your database connection

@@ -2,6 +2,14 @@
 // 1. Start the session backpack
 session_start();
 
+
+$cart_item_count = 0;
+if (isset($_SESSION['cart'])) {
+    foreach ($_SESSION['cart'] as $qty) {
+        $cart_item_count += $qty;
+    }
+}
+
 // 2. The Bouncer: If they are not logged in, send them to login.php!
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -11,7 +19,7 @@ if (!isset($_SESSION['user_id'])) {
 // 3. Connect to the database
 include 'includes/db-connect.php'; 
 
-// Check what category the user clicked, default to 'cakes' if none is selected
+
 $chosen_category = isset($_GET['category']) ? $_GET['category'] : 'cakes';
 ?>
 <!DOCTYPE html>
@@ -61,7 +69,7 @@ $chosen_category = isset($_GET['category']) ? $_GET['category'] : 'cakes';
                     <li>
                         <a href="billing.php" class="cart-btn">
                             <i class="fa-solid fa-basket-shopping"></i>
-                            <span class="cart-count">2</span>
+                            <span class="cart-count"><?php echo $cart_item_count; ?></span>
                         </a>
                     </li>
                 </ul>
@@ -104,7 +112,7 @@ $chosen_category = isset($_GET['category']) ? $_GET['category'] : 'cakes';
                             <h3><?php echo htmlspecialchars($product['name']); ?></h3>
                             <p><?php echo htmlspecialchars($product['description']); ?></p>
                             <p class="price" style="font-weight: bold; margin-top: 10px; margin-bottom: 15px; color: #d63384;">₹<?php echo number_format($product['price'], 2); ?></p>
-                            <a href="product-detail.php?id=<?php echo $product['id']; ?>" class="btn-shop">Add to Cart</a>
+                            <a href="add-to-cart.php?id=<?php echo $product['id']; ?>" class="btn-shop">Add to Cart</a>
                         </div>
                     </div>
             <?php
